@@ -56,9 +56,14 @@ export const enrollmentPolicyCheckSchema = z.object({
 });
 
 export const insertDepartmentSchema = createInsertSchema(departments).omit({ deptId: true });
-export const insertLecturerSchema = createInsertSchema(lecturers).omit({ lecturerId: true });
-export const insertCourseSchema = createInsertSchema(courses).omit({ courseId: true });
-export const insertAllocationSchema = createInsertSchema(allocations).omit({ allocationId: true });
+export const insertLecturerSchema = createInsertSchema(departments).omit({ lecturerId: true });
+export const insertCourseSchema = createInsertSchema(departments).omit({ courseId: true });
+export const insertAllocationSchema = createInsertSchema(departments).omit({ allocationId: true });
+
+export type InsertDepartment = z.infer<typeof insertDepartmentSchema>;
+export type InsertLecturer = z.infer<typeof insertLecturerSchema>;
+export type InsertCourse = z.infer<typeof insertCourseSchema>;
+export type InsertAllocation = z.infer<typeof insertAllocationSchema>;
 
 export type EnrollmentRequest = typeof enrollmentRequests.$inferSelect;
 export type Department = typeof departments.$inferSelect;
