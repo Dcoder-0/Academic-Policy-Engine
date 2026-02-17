@@ -3,6 +3,14 @@ import {
   enrollmentPolicyCheckSchema,
   insertEnrollmentRequestSchema,
   enrollmentRequests,
+  departments,
+  lecturers,
+  courses,
+  allocations,
+  insertDepartmentSchema,
+  insertLecturerSchema,
+  insertCourseSchema,
+  insertAllocationSchema,
 } from "./schema";
 
 export const errorSchemas = {
@@ -52,6 +60,58 @@ export const api = {
       },
     },
   },
+  departments: {
+    list: {
+      method: "GET" as const,
+      path: "/api/departments" as const,
+      responses: { 200: z.array(z.custom<typeof departments.$inferSelect>()) },
+    },
+    create: {
+      method: "POST" as const,
+      path: "/api/departments" as const,
+      input: insertDepartmentSchema,
+      responses: { 201: z.custom<typeof departments.$inferSelect>(), 400: errorSchemas.validation },
+    },
+  },
+  lecturers: {
+    list: {
+      method: "GET" as const,
+      path: "/api/lecturers" as const,
+      responses: { 200: z.array(z.custom<typeof lecturers.$inferSelect>()) },
+    },
+    create: {
+      method: "POST" as const,
+      path: "/api/lecturers" as const,
+      input: insertLecturerSchema,
+      responses: { 201: z.custom<typeof lecturers.$inferSelect>(), 400: errorSchemas.validation },
+    },
+  },
+  courses: {
+    list: {
+      method: "GET" as const,
+      path: "/api/courses" as const,
+      responses: { 200: z.array(z.custom<typeof courses.$inferSelect>()) },
+    },
+    create: {
+      method: "POST" as const,
+      path: "/api/courses" as const,
+      input: insertCourseSchema,
+      responses: { 201: z.custom<typeof courses.$inferSelect>(), 400: errorSchemas.validation },
+    },
+  },
+  allocations: {
+    list: {
+      method: "GET" as const,
+      path: "/api/allocations" as const,
+      responses: { 200: z.array(z.custom<typeof allocations.$inferSelect>()) },
+    },
+    create: {
+      method: "POST" as const,
+      path: "/api/allocations" as const,
+      input: insertAllocationSchema,
+      responses: { 201: z.custom<typeof allocations.$inferSelect>(), 400: errorSchemas.validation },
+    },
+  },
 };
 
 export function buildUrl(
@@ -68,24 +128,3 @@ export function buildUrl(
   }
   return url;
 }
-
-export type EnrollmentPolicyCheckInput = z.infer<typeof api.enrollment.check.input>;
-export type EnrollmentPolicyCheckResponse = z.infer<
-  typeof api.enrollment.check.responses[200]
->;
-
-export type EnrollmentRequestsListResponse = z.infer<
-  typeof api.enrollment.requests.list.responses[200]
->;
-
-export type EnrollmentRequestCreateInput = z.infer<
-  typeof api.enrollment.requests.create.input
->;
-
-export type EnrollmentRequestCreateResponse = z.infer<
-  typeof api.enrollment.requests.create.responses[201]
->;
-
-export type ValidationError = z.infer<typeof errorSchemas.validation>;
-export type NotFoundError = z.infer<typeof errorSchemas.notFound>;
-export type InternalError = z.infer<typeof errorSchemas.internal>;
