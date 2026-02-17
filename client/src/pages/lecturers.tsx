@@ -116,7 +116,7 @@ export default function LecturersPage() {
                       <FormItem>
                         <FormLabel>Email</FormLabel>
                         <FormControl>
-                          <Input type="email" placeholder="jane@uni.edu" {...field} />
+                          <Input type="email" placeholder="jane@uni.edu" {...field} value={field.value ?? ""} />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -129,7 +129,7 @@ export default function LecturersPage() {
                       <FormItem>
                         <FormLabel>Rank</FormLabel>
                         <FormControl>
-                          <Input placeholder="Professor" {...field} />
+                          <Input placeholder="Professor" {...field} value={field.value ?? ""} />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -143,7 +143,7 @@ export default function LecturersPage() {
                     <FormItem>
                       <FormLabel>Expertise (Keywords)</FormLabel>
                       <FormControl>
-                        <Input placeholder="AI, Algorithms, Database" {...field} />
+                        <Input placeholder="AI, Algorithms, Database" {...field} value={field.value ?? ""} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -157,7 +157,7 @@ export default function LecturersPage() {
                       <FormItem>
                         <FormLabel>Max Load (Units)</FormLabel>
                         <FormControl>
-                          <Input type="number" {...field} onChange={e => field.onChange(parseInt(e.target.value))} />
+                          <Input type="number" {...field} value={field.value ?? 12} onChange={e => field.onChange(parseInt(e.target.value))} />
                         </FormControl>
                         <FormMessage />
                       </FormItem>

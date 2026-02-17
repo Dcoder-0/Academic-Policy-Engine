@@ -153,7 +153,7 @@ export default function AllocationsPage() {
                       <FormItem>
                         <FormLabel>Semester</FormLabel>
                         <FormControl>
-                          <Input {...field} />
+                          <Input {...field} value={field.value ?? ""} />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -166,7 +166,7 @@ export default function AllocationsPage() {
                       <FormItem>
                         <FormLabel>Academic Year</FormLabel>
                         <FormControl>
-                          <Input {...field} />
+                          <Input {...field} value={field.value ?? ""} />
                         </FormControl>
                         <FormMessage />
                       </FormItem>

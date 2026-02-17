@@ -49,6 +49,7 @@ export const allocations = pgTable("allocations", {
 // === SCHEMAS & TYPES ===
 
 export const insertEnrollmentRequestSchema = createInsertSchema(enrollmentRequests).omit({ id: true });
+export type InsertEnrollmentRequest = z.infer<typeof insertEnrollmentRequestSchema>;
 export const enrollmentPolicyCheckSchema = z.object({
   studentName: z.string().min(1),
   gpa: z.number().min(0).max(4),

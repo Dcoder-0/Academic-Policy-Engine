@@ -102,7 +102,7 @@ export default function CoursesPage() {
                       <FormItem>
                         <FormLabel>Course Code</FormLabel>
                         <FormControl>
-                          <Input placeholder="CS101" {...field} data-testid="input-course-code" />
+                          <Input placeholder="CS101" {...field} value={field.value ?? ""} data-testid="input-course-code" />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -115,7 +115,7 @@ export default function CoursesPage() {
                       <FormItem>
                         <FormLabel>Credit Units</FormLabel>
                         <FormControl>
-                          <Input type="number" {...field} onChange={e => field.onChange(parseInt(e.target.value))} />
+                          <Input type="number" {...field} value={field.value ?? 3} onChange={e => field.onChange(parseInt(e.target.value))} />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -129,7 +129,7 @@ export default function CoursesPage() {
                     <FormItem>
                       <FormLabel>Course Title</FormLabel>
                       <FormControl>
-                        <Input placeholder="Intro to Algorithms" {...field} />
+                        <Input placeholder="Intro to Algorithms" {...field} value={field.value ?? ""} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -142,7 +142,7 @@ export default function CoursesPage() {
                     <FormItem>
                       <FormLabel>Category</FormLabel>
                       <FormControl>
-                        <Input placeholder="Algorithms" {...field} />
+                        <Input placeholder="Algorithms" {...field} value={field.value ?? ""} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
