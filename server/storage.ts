@@ -14,10 +14,6 @@ import {
   type Course,
   type Allocation,
   type InsertEnrollmentRequest,
-  type InsertDepartment,
-  type InsertLecturer,
-  type InsertCourse,
-  type InsertAllocation,
 } from "@shared/schema";
 
 const MIN_GPA = 2.0;
@@ -45,13 +41,13 @@ export interface IStorage {
   
   // Lecturer Allocation
   getDepartments(): Promise<Department[]>;
-  createDepartment(data: InsertDepartment): Promise<Department>;
+  createDepartment(data: any): Promise<Department>;
   getLecturers(): Promise<Lecturer[]>;
-  createLecturer(data: InsertLecturer): Promise<Lecturer>;
+  createLecturer(data: any): Promise<Lecturer>;
   getCourses(): Promise<Course[]>;
-  createCourse(data: InsertCourse): Promise<Course>;
+  createCourse(data: any): Promise<Course>;
   getAllocations(): Promise<Allocation[]>;
-  createAllocation(data: InsertAllocation): Promise<Allocation>;
+  createAllocation(data: any): Promise<Allocation>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -76,25 +72,25 @@ export class DatabaseStorage implements IStorage {
   }
 
   async getDepartments() { return await db.select().from(departments); }
-  async createDepartment(data: InsertDepartment) {
+  async createDepartment(data: any) {
     const [item] = await db.insert(departments).values(data).returning();
     return item;
   }
 
   async getLecturers() { return await db.select().from(lecturers); }
-  async createLecturer(data: InsertLecturer) {
+  async createLecturer(data: any) {
     const [item] = await db.insert(lecturers).values(data).returning();
     return item;
   }
 
   async getCourses() { return await db.select().from(courses); }
-  async createCourse(data: InsertCourse) {
+  async createCourse(data: any) {
     const [item] = await db.insert(courses).values(data).returning();
     return item;
   }
 
   async getAllocations() { return await db.select().from(allocations); }
-  async createAllocation(data: InsertAllocation) {
+  async createAllocation(data: any) {
     const [item] = await db.insert(allocations).values(data).returning();
     return item;
   }

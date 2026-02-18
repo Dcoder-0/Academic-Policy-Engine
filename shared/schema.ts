@@ -49,7 +49,6 @@ export const allocations = pgTable("allocations", {
 // === SCHEMAS & TYPES ===
 
 export const insertEnrollmentRequestSchema = createInsertSchema(enrollmentRequests).omit({ id: true });
-export type InsertEnrollmentRequest = z.infer<typeof insertEnrollmentRequestSchema>;
 export const enrollmentPolicyCheckSchema = z.object({
   studentName: z.string().min(1),
   gpa: z.number().min(0).max(4),
@@ -60,11 +59,6 @@ export const insertDepartmentSchema = createInsertSchema(departments).omit({ dep
 export const insertLecturerSchema = createInsertSchema(lecturers).omit({ lecturerId: true });
 export const insertCourseSchema = createInsertSchema(courses).omit({ courseId: true });
 export const insertAllocationSchema = createInsertSchema(allocations).omit({ allocationId: true });
-
-export type InsertDepartment = z.infer<typeof insertDepartmentSchema>;
-export type InsertLecturer = z.infer<typeof insertLecturerSchema>;
-export type InsertCourse = z.infer<typeof insertCourseSchema>;
-export type InsertAllocation = z.infer<typeof insertAllocationSchema>;
 
 export type EnrollmentRequest = typeof enrollmentRequests.$inferSelect;
 export type Department = typeof departments.$inferSelect;
